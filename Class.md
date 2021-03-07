@@ -25,3 +25,13 @@ int main(){
     Animal mouse(cat); //COPY
 }
 ``` 
+### new AND delete
+```
+    Animal *pCat = new Animal();
+    //pCat.setName("Mark"); ERROR
+    //*pCat.setName("Mark"); ERROR
+    (*pCat).setName("Mark"); //Work but not pretty
+    pCat->setName("Bob"); //That it's work! ###pointer->function###
+    cout<<sizeof(pCat)<<endl; // always pointer = 8
+    delete pCat; //ALWAYS delete if new !!! easy see because without this destructor not work
+```
