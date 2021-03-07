@@ -44,7 +44,7 @@ cout<<value_main<<endl; // 20
 ## Change point and CONST
 
 ```
-int value1 = 10;
+    int value1 = 10;
     int *pointer = &value1;
     int value2 = 20;
     pointer = &value2;
@@ -54,8 +54,6 @@ int value1 = 10;
     cout<<value2<<endl; //12 !!!
 
 ```
-### CONST 
-
 #### CONST INT POINTER
 ```
     int value1 = 10;
@@ -83,9 +81,20 @@ int value1 = 10;
 ```
 #### CONST INT CONST *
 ```
-int value = 10;
-const int * const pointer = &value;
-pointer = value2; //ERROR 
-*pointer = 12; //ERROR
-value = 12; // OK
+    int value = 10;
+    const int * const pointer = &value;
+    pointer = value2; //ERROR 
+    *pointer = 12; //ERROR
+    value = 12; // OK
+```
+#### More, const int...
+```
+const int value = 10;
+const int *pointer = &value; //const int value so const int
+*pointer = 11; //ERROR 
+value = 20; //ERROR
+
+int value2 = 20;
+pointer = &value2; //OK
+*pointer = 12; // ERROR
 ```
