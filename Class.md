@@ -10,8 +10,8 @@ public:
                                                            //Can use: other.speak(); only if speak is const
     void setName(string nameSet) {this->name=nameSet;};
     void speak() const { cout << "My name is: " << name << endl; } //const prevent name="Julian";
-
-
+    
+    ~Animal(){ cout<<"Destructor"<<endl;} //Destructor
 }
 
 int main(){
