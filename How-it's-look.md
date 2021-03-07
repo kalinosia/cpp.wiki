@@ -23,16 +23,18 @@ class.....
 ```
 
 ### OUTPUT
+```
 std::cout << "Hello world!" << std::endl; 
 
 std::cout << "Hello world second!" << flush;
-
+```
 ### INPUT
+```
 string name;
 
 std::cout << "Your name is : " << flush;
 
 std::cin >> name;
-
+```
 
 
