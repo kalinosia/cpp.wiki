@@ -1,3 +1,4 @@
+## INT
 ```
 int value = 10;
 int *pointer = &value;
@@ -5,7 +6,7 @@ int *pointer = &value;
 cout << value << endl << &value << endl;
 cout << pointer << endl << *pointer << endl << &pointer << endl ;
 ```
-### OUTPUT:
+#### OUTPUT:
 ```
 10 _(value)_
 0x7d4a4528dbe8 _(&value)_
@@ -14,24 +15,29 @@ cout << pointer << endl << *pointer << endl << &pointer << endl ;
 0x7d4a4528dbe4 _(&pointer)_
 ```
 
-##### IN CAHR & STRINGS THE SAME and:
-cout<<(*pointer)[2]<<endl;
+## IN CHAR & STRINGS THE SAME 
+### and in strings also:
+```
+string value = "mata";
+string *pointer = &value;
+cout<<(*pointer)[2]<<endl; //-->t
+```
 
-## TABLE
+## TABLE INT
 ```
 int table[5]={1,2,3,4,5};
-int *pointer = table; //point to table not to address
-cout<<*pointer<<endl; ==> cout<<&table<<endl; 
-pointer=pointer+2; //USE IN FOR LOOP EXAMPLE <------ ...;i++,pointer++){....
-cout << *pointer <<endl; (table[0]+2=table[2] => 3)
-int *point_to_last = &table[2]; //while loop example
+int *pointer = table; // point to table not to address
+cout<<*pointer<<endl; // ==> cout<<&table<<endl; 
+pointer=pointer+2; // USE IN FOR LOOP EXAMPLE <------ ...;i++,pointer++){....
+cout << *pointer <<endl; // (table[0]+2=table[2] => 3)
+int *point_to_last = &table[2]; // while loop example
 ```
-##### STRING, CHAR THE SAME : 
+## TABLE STRING THE SAME and: 
 ```
 string table[3]={"mama", "dama", "kama"};
 ....
 ```
-##### SIZE
+##### SIZE STRING TABLE
 ```
 cout<<sizeof(string)<<endl; //size of string = 8
 cout<<sizeof(table)<<endl; //size of string x how many in table (3) = 24
@@ -42,5 +48,16 @@ cout<<table[0].size()<<endl; //lenght of first element = 4 (mama) <------
 ```
 int elements = sizeof(table)/sizeof(string); //if string
 ```
-
-
+### CHAR TABLE
+```
+char text[] = "hello";
+int len = sizeof(text)-1; //-1 because last \0
+char *pStart = text;
+cout<<pStart<<endl; //--> hello
+cout<<*pStart<<endl; //-->h
+cout<<text<<endl; //-->hello
+char *pEnd=text+len-1; //char *pEnd=pStart+len-1;
+cout<<*pEnd<<endl; //-->o 
+cout<<pEnd<<endl; //-->o 
+```
+reversing char table....https://www.udemy.com/course/free-learn-c-tutorial-beginners/learn/lecture/1747862#announcements
