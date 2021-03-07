@@ -20,7 +20,7 @@ cout<<(*pointer)[2]<<endl;
 ## TABLE
 ```
 int table[5]={1,2,3,4,5};
-int *pointer = table; //point to table not to adress
+int *pointer = table; //point to table not to address
 cout<<*pointer<<endl; ==> cout<<&table<<endl; 
 pointer=pointer+2; //USE IN FOR LOOP EXAMPLE <------ ...;i++,pointer++){....
 cout << *pointer <<endl; (table[0]+2=table[2] => 3)
