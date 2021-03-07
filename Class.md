@@ -64,3 +64,14 @@ int main(){
 ```
 ##### You should more info about this!
 
+### Table alocate memory (...) new & delete
+```
+Animal *pDogs = new Animal[10];
+(...)
+delete [] pDogs; //!!!
+```
+##### LIKE IN OTHER NEW MUST ```delete [] pointers;``` !!!!
+```
+char *pChars = new char[1000];
+delete [] pChars;
+```
