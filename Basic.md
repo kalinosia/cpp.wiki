@@ -1,4 +1,10 @@
 
+##STRING
+```
+char c = 'a';
+string some(3, c);
+cout<<some<<endl; //aaa
+```
 
 ### Table string vs char
 ```
