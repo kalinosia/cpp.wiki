@@ -1,5 +1,5 @@
 
-##STRING
+## STRING
 ```
 char c = 'a';
 string some(3, c);
