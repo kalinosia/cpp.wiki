@@ -4,6 +4,7 @@
 char c = 'a';
 string some(3, c);
 cout<<some<<endl; //aaa
+c++; //c='b'
 ```
 
 ### Table string vs char
