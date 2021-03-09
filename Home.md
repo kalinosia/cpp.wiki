@@ -4,8 +4,12 @@
 https://www.udemy.com/share/101qKkAEMacV1RRXgF/
 
 ## MORE my discoveries 
-
-FAST ONLINE CODE: 
+ 
+##### Compile:
 http://cpp.sh/ 🥇 
+
+https://www.onlinegdb.com/
+##### learn:
+https://cpp0x.pl/ 
 
 
