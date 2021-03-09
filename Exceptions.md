@@ -38,11 +38,13 @@ Kod umieszczamy w bloku try, po którym musi się znajdować co najmniej jedna k
 #include <iostream>
 #include <stdexcept>
  
-void func(){
-throw std::runtime_error("Something wrong");
-//throw std::logic_error("Something wrong" ); 
-//throw "cos innego";
-//throw 5;
+void func(){ 
+//HERE CHANGE  |
+//            \ /
+throw std::runtime_error("Something wrong"); //1.
+//throw std::logic_error("Something wrong" ); //2.
+//throw "cos innego"; //3.
+//throw 5; //4. 
 
 }
 
@@ -78,5 +80,10 @@ int main(){
 }
 ```
 ##### output
+1. 
+```
 First
-Runtime error: Something wrong
+Runtime error: Something wrong (but it's ok)
+```
+2.
+
