@@ -87,8 +87,8 @@ Runtime error: Something wrong (but it's ok)
 ```
 2.
 ```
-First                                                                                                                                
-Different stand. excep.Something wrong                                                                                               
+First
+Different stand. excep.Something wrong
 Blad logiczny programu: Something wrong
 ```
 3.
