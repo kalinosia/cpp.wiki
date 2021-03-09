@@ -49,4 +49,28 @@ void test(){
         std::cout<<"Second\n";
         func();
     }
-    catch(std::runtime
+    catch(std::runtime_error & e){
+        std::cout<<"Runtime error: "<<e.what()<<'\n';
+    }catch( std::exeption & e){
+        std::cout<<"Different stand. excep."<<e.wht()<<endl;
+        throw; //Rzuć ponownie złapany wątek
+    }catch(int){
+        std::cout<<"I told not to throw int!\n";
+        throw std::logic_error("Unexpected int");
+    }catch(...){
+        std::cout<<"Not expect, not know exception\n";
+        thrw std::logic_error("Catch not know exception");
+    }
+}
+
+int main(){
+    try{
+        test();
+    }catch(std::runtime_error & e){
+        std::cout<<"blad wykoaniania programu: "<<e.what()<<endl;
+    }catch(std::logic_error & e){
+        std::cout<<"Blad logiczny programu: "<<e.what()<<endl;
+    }
+}
+```
+}
