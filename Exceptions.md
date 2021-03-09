@@ -40,6 +40,10 @@ Kod umieszczamy w bloku try, po którym musi się znajdować co najmniej jedna k
  
 void func(){
 throw std::runtime_error("Something wrong");
+//throw std::logic_error("Something wrong" ); 
+//throw "cos innego";
+//throw 5;
+
 }
 
 void test(){
@@ -50,16 +54,16 @@ void test(){
         func();
     }
     catch(std::runtime_error & e){
-        std::cout<<"Runtime error: "<<e.what()<<'\n';
-    }catch( std::exeption & e){
-        std::cout<<"Different stand. excep."<<e.wht()<<endl;
+        std::cout<<"Runtime error: "<<e.what()<<" (but it's ok)" <<'\n';
+    }catch( std::exception & e){
+        std::cout<<"Different stand. excep."<<e.what()<<std::endl;
         throw; //Rzuć ponownie złapany wątek
     }catch(int){
         std::cout<<"I told not to throw int!\n";
         throw std::logic_error("Unexpected int");
     }catch(...){
         std::cout<<"Not expect, not know exception\n";
-        thrw std::logic_error("Catch not know exception");
+        throw std::logic_error("Catch not know exception");
     }
 }
 
@@ -67,10 +71,12 @@ int main(){
     try{
         test();
     }catch(std::runtime_error & e){
-        std::cout<<"blad wykoaniania programu: "<<e.what()<<endl;
+        std::cout<<"blad wykoaniania programu: "<<e.what()<<std::endl;
     }catch(std::logic_error & e){
-        std::cout<<"Blad logiczny programu: "<<e.what()<<endl;
+        std::cout<<"Blad logiczny programu: "<<e.what()<<std::endl;
     }
 }
 ```
-}
+##### output
+First
+Runtime error: Something wrong
