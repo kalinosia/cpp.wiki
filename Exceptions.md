@@ -65,7 +65,7 @@ void test(){
         throw std::logic_error("Unexpected int");
     }catch(...){
         std::cout<<"Not expect, not know exception\n";
-        throw std::logic_error("Catch not know exception");
+        throw std::logic_error("Catched not know exception");
     }
 }
 
@@ -86,4 +86,20 @@ First
 Runtime error: Something wrong (but it's ok)
 ```
 2.
-
+```
+First                                                                                                                                
+Different stand. excep.Something wrong                                                                                               
+Blad logiczny programu: Something wrong
+```
+3.
+```
+First                                                                                                                                
+Not expect, not know exception                                                                                                       
+Blad logiczny programu: Catch not know exception
+```
+4.
+```
+First                                                                                                                                
+I told not to throw int!                                                                                                             
+Blad logiczny programu: Unexpected int 
+```
