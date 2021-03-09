@@ -93,13 +93,17 @@ Blad logiczny programu: Something wrong
 ```
 3.
 ```
-First                                                                                                                                
-Not expect, not know exception                                                                                                       
+First
+Not expect, not know exception
 Blad logiczny programu: Catch not know exception
 ```
 4.
 ```
-First                                                                                                                                
-I told not to throw int!                                                                                                             
+First
+I told not to throw int!
 Blad logiczny programu: Unexpected int 
 ```
+#### Gwarancja nierzucania wyjątków
+Taką gwarancję znacznie łatwiej "spełnić": służy do tego słowo kluczowe noexcept, wprowadzone w C++11. Możemy go użyć do jawnego określenia, że funkcja nie wyrzuca wyjątków:
+`void funkcja() noexcept{`
+
