@@ -1,0 +1,90 @@
+
+
+### Odnoszenie do usuniętej pamięci
+```
+#include <iostream>
+struct Msg{
+    int value{333};
+};
+void seeMsg(Msg* msg){
+std::cout<<msg->value<<std::endl;
+}
+int main(){
+Msg * m = new Msg();
+//code
+seeMsg(m);
+delete m;
+seeMsg(m);
+
+return 0;
+}
+```
+##### OUTPUT
+```
+333
+0 (lub śmieci lub dobra odpowiedź - przypadek)
+```
+
+### Odnoszenie do usuniętej pamięci (delete) + przypisanie nullptr do wskaźnika
+```
+int *p=new int(10);
+cout<<*p<<endl;
+delete p;
+cout<<*p<<endl;
+p=nullptr;
+cout<<*p<<endl;
+```
+##### OUTPUT
+```
+10
+0 (tu niekoniecznie pokaże 0, może jakimś cudem pokazać dobrą wartość lub śmieci)
+Segmentation fault (core dumped)
+```
+
+### Usunięcie pamięci (delete) + nullprt i sprawdzenie
+```
+#include <iostream>
+struct Msg{
+    int value{333};
+};
+void seeMsg(Msg* msg){
+std::cout<<msg->value<<std::endl;
+}
+int main(){
+Msg * m = new Msg();
+//code
+seeMsg(m);
+delete m;
+seeMsg(m); //Here is ok but trash
+if (!m) std::cout<<"not exist before nullptr\n"; //This not do because m =/= 0!
+m=nullptr;
+if (!m) std::cout<<"After delete m; and m=nullptr; - m not exist";
+seeMsg(m); //Here is not ok and: Segmentation fault (core dumped)!!!
+return 0;
+}
+```
+
+### Podwójne usunięcie pamięci
+```
+```
+#include <iostream>
+struct Msg{
+    int value{333};
+};
+void deleteMsg(Msg* msg){
+delete m;
+}
+int main(){
+Msg * m = new Msg();
+//code
+deleteMsg(m);
+delete m;
+
+return 0;
+}
+```
+###### OUTPUT
+```
+*** Error in './a.out':double free or corruption (fasttop): 0x00000000019coś ***
+Aborted(core dumped)
+```
