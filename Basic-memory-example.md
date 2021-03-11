@@ -96,7 +96,7 @@ void processMsg(Msg* msg){
 delete msg;
 }
 int main(){
-Msg m;
+Msg m; //PAMIĘĆ STATYCZNIE ALOKOWANA
 //cout<<m<<endl; // NIE!!! error because not have anything
 processMsg(&m);//przez referencję nie wskaźnik
 }
@@ -105,4 +105,19 @@ processMsg(&m);//przez referencję nie wskaźnik
 ```
 *** Error in `./a.out': free(): invalid pointer: 0x00007ffe906d470f *** 
 Aborted 
+```
+## Zwalnianie części pamięci dynamicznie alokowanej 
+``` 
+#include <iostream>
+#include <iterator>
+
+int main()
+{
+constexpr auto size = 4u;//zdefiniowany rozbiar tab-4 unsize
+int* array = new int [size]{1,5,3,4,2};
+std::copy(array, array + size,
+std::ostream_iterator<int>(std::cout, " _ "));
+
+delete array; //!!!!! should be delete [] array;
+}
 ```
