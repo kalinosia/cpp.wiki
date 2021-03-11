@@ -61,7 +61,7 @@ int main()
         std::cout<<staticArray[i]<<std::endl;
     }
     
-    int* dynamicArray = new int[10];
+    int* dynamicArray = new int[10]; (wyrażenie new nie operator)
     for (int i=0; i<10; ++i){
         *(dynamicArray+i) = i*10;
     }
@@ -75,3 +75,15 @@ int main()
     delete [] dynamicArray; //jeszcze przed pierwszym adresem jest rozmiar tablicy alokowany...size_t lub inaczej
 }
 ```
+
+#### Kopiowanie bloków pamięci
+Przykład klasyczny:
+`for( int i = 0; i < ilosc; i++ ) nowybufor[ i ] = starybufor[ i ];`
+Przykład wydajniejszy:
+`void * memcpy( void * adres_docelowy, const void * adres_zrodlowy, size_t ilosc );`
+Jako pierwszy parametr (adres_docelowy) podajemy adres do pamięci pod którym mają się znaleźć nowe dane. Drugi parametr (adres_zrodlowy) to miejsce z którego dane mają zostać pobrane i również określamy je za pomocą adresu. Trzecim, a zarazem ostatnim parametrem (ilosc) jest ilość bajtów, jaka ma zostać przekopiowana ze źródła do celu.
+Kopiując małe bloki pamięci różnicy w szybkości działania programu nie zaobserwujesz, jednak gdy przyjdzie Ci kopiować kilka MB danych różnice czasowe mogą być już bardzo odczuwalne.
+
+
+### Operator `new`
+
