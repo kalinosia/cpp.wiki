@@ -87,3 +87,22 @@ return 0;
 *** Error in './a.out':double free or corruption (fasttop): 0x00000000019coś ***
 Aborted(core dumped)
 ```
+## Zwalnianie pamięci niedynamicznie alokowanej
+``` 
+class Msg{};
+void processMsg(Msg* msg){
+//do domething
+//cout<<msg<<endl; //Da nam tu adres 
+delete msg;
+}
+int main(){
+Msg m;
+//cout<<m<<endl; // NIE!!! error because not have anything
+processMsg(&m);//przez referencję nie wskaźnik
+}
+```
+##### OUTPUT
+```
+*** Error in `./a.out': free(): invalid pointer: 0x00007ffe906d470f *** 
+Aborted 
+```
