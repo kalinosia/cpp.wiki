@@ -121,3 +121,14 @@ std::ostream_iterator<int>(std::cout, " _ "));
 delete array; //!!!!! should be delete [] array;
 }
 ```
+
+## Memory leak - nadpisanie 
+```
+int main()
+{
+int* p = new int(10);
+p = new int(20);
+cout<<*p<<endl; //20, a adres komórki z 10 uciekł
+delete p;
+}
+```
