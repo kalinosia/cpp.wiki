@@ -66,7 +66,6 @@ return 0;
 
 ### Podwójne usunięcie pamięci
 ```
-```
 #include <iostream>
 struct Msg{
     int value{333};
