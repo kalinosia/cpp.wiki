@@ -16,7 +16,7 @@ public:
 ```
 Why you write public and private. Because class is private by default!
 
-## Class_name.cpp
+#### Class_name.cpp
 ```
 #include <iostream>
 ....
