@@ -1,5 +1,24 @@
+# Default constructor
+### X()
+`Person();` You can add something in other file
 
-### Copy constructor
+`Person(){};` "empty"
+
+**With some defined atributes**
+```
+    Person():
+    name("Unnamed"),
+    age(0) {};
+```
+# Parametric constructor
+```
+Person(const std::string& name, unsigned age):
+name(name),
+age(age) {};
+```
+# Copy constructor
+### X(Xconst&other)
+
 ```
 class Animal{
 private:
@@ -25,3 +44,12 @@ int main(){
     Animal mouse(cat); //COPY
 }
 ``` 
+# Move constructor
+### X(X&& other)
+```
+Person (Person&& other):
+name(std::move(other.name),
+age(std::move(other.age){};
+```
+USE:
+`Animal secondDog = move(firstDog);`
