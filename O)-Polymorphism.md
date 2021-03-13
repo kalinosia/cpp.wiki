@@ -30,3 +30,6 @@ public:
 * Virtual methods are declared using keyword virtual. Once method is declared virtual, it remains virtual in all subclasses.
 * Special form of virtual method is so called pure virtual method. Classes with at least one pure virtual method defined cannot be instantiated – this is used to declare interfaces, or abstract base classes.
 * Non-pure virtual methods are basically normal methods, just declared with virtual keyword. Such methods can have a default implementation, that can be changed by sublclass if needed.
+* New class must be defined for each new implementation of virtual method. Class that provides implementation has to inherit from class which defines interface.
+* We don’t have to repeat virtual keyword.
+* It is quite common in polymorphic subclasses to mark virtual methods with override keyword. The compiler will complain if there is nothing virtual to override. `void say() override { ....`
