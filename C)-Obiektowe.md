@@ -1,3 +1,24 @@
+It’s a programming paradigm, in which​
+a real-life problem​
+is expressed in a form of so called objects and interactions between
+Objects are defined using custom blueprint type – a class.
+#### What is class
+* A class is: data + behaviour
+* Data is given by attributes or properties, while behaviour is given by methods.
+* Classes are instantiated into objects, also known as class instances.
+* Each instance of a given class can have different state, but all of them will have same behaviour.
+
+* Three access modifiers available in C++:​ ​public, protected and private.
+* Public -> grants access outside of the class. All public methods and properties form an interface.​
+* Private -> accessible only by class members
+* Private / Protected -> used for data hiding or **encapsulation.​ **
+
+### class vs struct in C++​
+In C++, both classes and structs play same role and can be used interchangeably.
+Class members are by default private, Struct members are by default public.
+
+***
+
 ## main.cpp
 ### FUNCTION IN ONE / THIS FILE:
 ```
