@@ -108,17 +108,6 @@ int main()
 
 ***
 
-#### Kopiowanie bloków pamięci
-Przykład klasyczny:
-
-`for( int i = 0; i < ilosc; i++ ) nowybufor[ i ] = starybufor[ i ];`
-
-Przykład wydajniejszy:
-
-`void * memcpy( void * adres_docelowy, const void * adres_zrodlowy, size_t ilosc );`
-
-Jako pierwszy parametr (adres_docelowy) podajemy adres do pamięci pod którym mają się znaleźć nowe dane. Drugi parametr (adres_zrodlowy) to miejsce z którego dane mają zostać pobrane i również określamy je za pomocą adresu. Trzecim, a zarazem ostatnim parametrem (ilosc) jest ilość bajtów, jaka ma zostać przekopiowana ze źródła do celu.
-Kopiując małe bloki pamięci różnicy w szybkości działania programu nie zaobserwujesz, jednak gdy przyjdzie Ci kopiować kilka MB danych różnice czasowe mogą być już bardzo odczuwalne.
 
 
 
