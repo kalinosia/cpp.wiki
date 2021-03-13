@@ -51,3 +51,4 @@ ref.say();
 return 0;
 }
 ```
+## The rule is simple: if class has at least one virtual method, destructor of that class must be virtual to ensure that all destructors will be called. !!!
