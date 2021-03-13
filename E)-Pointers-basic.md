@@ -1,18 +1,27 @@
 ## INT
+### Reference = address
 ```
-int value = 10;
-int *pointer = &value;
+int number = 10;
+cout<<&number<<endl; //output will be address of this int - 0x7ffedca8750c
+```
+### Pointers 
+```
+int number = 10;
+int *pointer = &number;
 
-cout << value << endl << &value << endl;
-cout << pointer << endl << *pointer << endl << &pointer << endl ;
+cout<<number<<endl; //number
+cout<<&number<<endl; //address of number
+cout<<pointer<<endl;  //pointer = address of what point
+cout<<*pointer<<endl; //what pointer point 
+cout<<&pointer<<endl; //address of pointer
 ```
-#### OUTPUT:
+OUTPUT
 ```
-10 _(value)_
-0x7d4a4528dbe8 _(&value)_
-0x7d4a4528dbe8 _(pointer)_
-10 _(*pointer)_
-0x7d4a4528dbe4 _(&pointer)_
+10
+0x7ffe03da3c24
+0x7ffe03da3c24
+10
+0x7ffe03da3c28
 ```
 
 ## IN CHAR & STRINGS THE SAME 
