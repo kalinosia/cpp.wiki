@@ -33,3 +33,21 @@ public:
 * New class must be defined for each new implementation of virtual method. Class that provides implementation has to inherit from class which defines interface.
 * We don’t have to repeat virtual keyword.
 * It is quite common in polymorphic subclasses to mark virtual methods with override keyword. The compiler will complain if there is nothing virtual to override. `void say() override { ....`
+
+```
+int main(){
+First first;
+Second second; //Create instances of our derived classes
+
+Interface* ptr = &firs; //Create pointer of base type and initialize it with address of first
+ptr->say();
+
+ptr = &second; //change the pointer and point it to second
+ptr->say();
+
+Interface& ref = first; //We can use references 
+ref.say();
+
+return 0;
+}
+```
