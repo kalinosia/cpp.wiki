@@ -76,39 +76,4 @@ p=new int;
 delete p;
 ```
 
-***
-
-### Dynamic array allocation
-```
-#include <iostream>
-
-int main()
-{
-    int staticArray[] = {0,1,2,3,4,5,6,7,8,9};
-    for (int i=0; i<10; i++){
-        std::cout<<"staticArray["<<i<<"]: "<<std::flush;
-        std::cout<<staticArray[i]<<std::endl;
-    }
-    
-    int* dynamicArray = new int[10]; (wyrażenie new nie operator)
-    for (int i=0; i<10; ++i){
-        *(dynamicArray+i) = i*10;
-    }
-    for (int i=0; i<10; ++i){
-        std::cout<<"dynamicArray["<<i<<"]: "<<std::flush;
-        std::cout<<dynamicArray[i]<<std::endl; //cukier składniowy-ładniejszy zapis niż u góry
-    }
-
-    std::cout<<"Piąty(bo pierwsze 0) element tablicy: "<<*(dynamicArray+4);
-
-    delete [] dynamicArray; //jeszcze przed pierwszym adresem jest rozmiar tablicy alokowany...size_t lub inaczej
-}
-```
-
-
-***
-
-
-
-
 
