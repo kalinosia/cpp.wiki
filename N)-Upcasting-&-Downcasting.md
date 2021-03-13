@@ -32,3 +32,34 @@ void func(Base* ptr) {​
 }
 ```
 _Can be used to check if pointer of base type points to child class object of given type. Requires RTTI and polymorphic classes to work. It is always safe – if conversion is not possible, then nullptr is returned._
+
+# EXAMPLE
+```
+#include <iostream>
+
+struct A {
+    virtual ~A() = default;  // dynamic_cast can only work on polymorphic types
+    std::string what;
+};
+
+class B : public A {};
+
+class C {};
+
+int main()
+{
+    B b;
+    b.what = "foo"; 
+    A* aptr = &b; //Chce mieć a z b (a<-b)-Rzu9towanie do góry OK
+    B* bptr = dynamic_cast<B*>(aptr); //B z a (a->b) downcasting !!
+    std::cout<<bptr<<"\n"; //addres lub nullptr
+    if (bptr) {
+        std::cout << bptr->what << std::endl;
+    }
+    if (!dynamic_cast<C*>(aptr)) {
+        std::cout<<dynamic_cast<C*>(aptr)<<"\n"; //addres lub nullptr (0)
+        std::cout << "not a C object" << std::endl;
+    }
+    return 0;
+}
+```
