@@ -21,27 +21,32 @@ https://en.cppreference.com/w/cpp/language/sizeof
 
 
 ***
-### Reference = address
-```
-int number = 10;
-cout<<&number<<endl; //output will be address of this int - 0x7ffedca8750c
-```
-### Pointers 
-```
-int number = 10;
-int *pointer = &number;
 
-cout<<number<<endl; //number
-cout<<&number<<endl; //address of number
-cout<<pointer<<endl;  //pointer = address of what point
-cout<<*pointer<<endl; //what pointer point 
-cout<<&pointer<<endl; //address of pointer
-```
-OUTPUT
-```
-10
-0x7ffe03da3c24
-0x7ffe03da3c24
-10
-0x7ffe03da3c28
-```
+
+# Advance
+
+## Character types
+* char	Exactly one byte in size. At least 8 bits.
+* char16_t	Not smaller than char. At least 16 bits.
+* char32_t	Not smaller than char16_t. At least 32 bits.
+* wchar_t	Can represent the largest supported character set.
+
+## Integer types (signed)
+* signed char	Same size as char. At least 8 bits.
+* signed short int	Not smaller than char. At least 16 bits.
+* signed int	Not smaller than short. At least 16 bits.
+* signed long int	Not smaller than int. At least 32 bits.
+* signed long long int	Not smaller than long. At least 64 bits.
+
+## Integer types (unsigned)
+* unsigned char	(same size as their signed counterparts)
+* unsigned short int -||-
+* unsigned int -||-
+* unsigned long int -||-
+* unsigned long long int -||-
+
+## Floating-point types
+* float	
+* double	Precision not less than float
+* long double	Precision not less than double
+
