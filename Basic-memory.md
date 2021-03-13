@@ -21,13 +21,39 @@ https://en.cppreference.com/w/cpp/language/sizeof
 
 
 ***
+### Reference = address
+```
+int number = 10;
+cout<<&number<<endl; //output will be address of this int - 0x7ffedca8750c
+```
+### Pointers 
+```
+int number = 10;
+int *pointer = &number;
+
+cout<<number<<endl; //number
+cout<<&number<<endl; //address of number
+cout<<pointer<<endl;  //pointer = address of what point
+cout<<*pointer<<endl; //what pointer point 
+cout<<&pointer<<endl; //address of pointer
+```
+OUTPUT
+```
+10
+0x7ffe03da3c24
+0x7ffe03da3c24
+10
+0x7ffe03da3c28
+```
+
+***
 
 # HEAP and STACK
 #### Sterta i stos
 
 > SCREENA WSTAWIĆ
 
-Only Stack code without heap:
+Only Stack code without heap: -static memory allocation
 ```
 #include <iostream>
 int sum(int a, int b)
@@ -49,7 +75,10 @@ p=new int;
 *p=100; //(operator wyłuskania)
 delete p;
 ```
-Dynamic array allocation
+
+***
+
+### Dynamic array allocation
 ```
 #include <iostream>
 
@@ -76,14 +105,21 @@ int main()
 }
 ```
 
+
+***
+
 #### Kopiowanie bloków pamięci
 Przykład klasyczny:
+
 `for( int i = 0; i < ilosc; i++ ) nowybufor[ i ] = starybufor[ i ];`
+
 Przykład wydajniejszy:
+
 `void * memcpy( void * adres_docelowy, const void * adres_zrodlowy, size_t ilosc );`
+
 Jako pierwszy parametr (adres_docelowy) podajemy adres do pamięci pod którym mają się znaleźć nowe dane. Drugi parametr (adres_zrodlowy) to miejsce z którego dane mają zostać pobrane i również określamy je za pomocą adresu. Trzecim, a zarazem ostatnim parametrem (ilosc) jest ilość bajtów, jaka ma zostać przekopiowana ze źródła do celu.
 Kopiując małe bloki pamięci różnicy w szybkości działania programu nie zaobserwujesz, jednak gdy przyjdzie Ci kopiować kilka MB danych różnice czasowe mogą być już bardzo odczuwalne.
 
 
-### Operator `new`
+
 
