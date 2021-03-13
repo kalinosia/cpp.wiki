@@ -14,7 +14,7 @@ public:
     void speak(){std::cout<<"Hau!!"<<std::endl;} <-Function with definition
 };
 ```
-Why you write public and private. Because class is private by default!
+Why you write public and private. Because class is private by default! When private you can use example in main...
 
 #### Class_name.cpp
 ```
