@@ -29,6 +29,15 @@ void displayRange(ForwardIterator first, ForwardIterator last)
         std::cout<< *first++ << ", ";
     }
 }
+std::vector<int>v1;
+v1.assign(3,50); //50, 50, 50
+v1.push_back(25);
+//v1.assign({3});//if i give, this, will be only 3 in vector
+
+std::vector<double> v2(10); //ten elements (0)
+std::cout << "v2.size() == " << v2.size() << "\n";
+
+
 ```
 •Public methods related to vector's capacity:
 * size
