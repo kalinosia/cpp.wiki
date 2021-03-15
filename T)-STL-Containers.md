@@ -150,7 +150,7 @@ numbers.fill(7);
   l2.remove_if( [](int n) { return n==1; }); //usuń jedynki, lub n>10 usuń jak większe od 10...
   l4.unique(); //usuwa powtarzające się...unikalna lista
 
-//ODWRÓCONA 
+//ODWRÓCONA BO R jak reverse !!!!!!!!!!!!! rbegin
   for (auto ritr = l3.rbegin(); ritr != l3.rend(); ++ritr) { //operacja na iteratorach
       std::cout << *ritr << " "; //wypisuje od ostatniego
   }
