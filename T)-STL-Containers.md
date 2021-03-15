@@ -102,8 +102,6 @@ numbers.fill(7);
 ```
 ## std::list
 
-![](https://www.studytonight.com/cpp/stl/images/push_front.png)
-
 * Doubly-linked list.
 * Random access is not supported.
 * Not cache friendly.
@@ -156,7 +154,100 @@ numbers.fill(7);
   }
 
 ```
+> Lista porozrzucane elementy w porównaniu do vectora, ale łatwiej dodać w środek element, bo w vectorze trzeba wszystko poprzesuwać (lista szybszy insert).
+> Nie są w jednym bloku, może prowadzić do fragmentacji pamięci. 
+
 
 ## std::forward_list
+![](https://www.studytonight.com/cpp/stl/images/push_front.png)
+W jednym kierunku przez co jest lżejsza. Jeżeli chcemy dużo usuwać i dodawać to lista, nie wektor. Jak dużo random access to vector.
+* How to access elements:
+  * front
+  * Using iterators:
+    * begin / cbegin
+    * end / cend
+    * before_begin, cbefore_begin
+* std::forward_list::iterator is a forward iterator
+* How to modify forward_list:
+  * push_front/ emplace_front/ pop_front
+  * insert_after/ emplace_after
+  * clear
+  * erase_after
+  * swap
+  * resize
+* Special operations of forward_list:
+  * sort
+  * merge
+  * reverse
+  * splice_after
+  * unique
+  * remove / remove_if
 
 ## std::deque
+
+Kolejka z dwoma końcami.
+![](https://iq.opengenus.org/content/images/2019/05/deque.png)
+Jest fragmentacja pamięci. Jak chcemy tylko początek lub koniec to lepiej kolejka, jak dostęp do środka to może lista (decyzja).
+![](http://1.bp.blogspot.com/-jn-REeJyDZA/UnWQm_zO0SI/AAAAAAAAAeY/Y521Nmy2vMc/s1600/deque+sketch.png)
+
+
+* Double-ended queue –often implemented asmany chunks of memory, which are allocated independently.
+* In case of being full, it reallocates memory.
+* Supports random access.
+* Fast insert/remove operations at the beginning/end.
+* How to access elements:
+  * at / operator[]
+  * front / back
+  * Using iterators:
+    * begin / cbegin
+    * end / cend
+    * rbegin/ crbegin
+    * rend / crend
+* std::deque::iterator is a random-access iterator
+* Public methods related to deque's capacity:
+  * size
+  * empty
+  * shrink_to_fit
+  * max_size
+* In case of deque we can use comparison operators.
+* How to modify deque:
+  * push_back/ pop_back
+  * push_front/ pop_front
+  * insert / emplace
+  * emplace_front/ emplace_back
+  * resize
+  * swap
+  * erase
+  * clear
+
+```
+    std::deque<int> d1 {1, 4, 3, 1, 3, 2 };
+    d1.pop_front();
+    d1.pop_back();
+    d1.push_front(9090);
+    d1.push_back(32132);
+
+    std::set<std::string> set;
+    set.insert("Pan X");
+    set.insert("Pani Y");
+    set.insert("Pan X");
+
+    for (auto s : set) {
+        std::cout << s << " ";
+    }
+
+    d1.at(1) = 88; //drugi element (od 0) = 88
+    std::cout<<data.at(0)<<"\n"; //jaki jest element 0
+
+```
+
+
+# Associative containers available in STL:
+
+## std::map
+
+## std::multimap
+
+## std::set
+
+## std::multiset
