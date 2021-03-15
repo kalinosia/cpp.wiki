@@ -6,7 +6,9 @@
    * unordered associative containers
 * https://en.cppreference.com/w/cpp/container
 
-# std::vector
+# Contenery sekwencyjne:
+
+## std::vector
 * Array with a dynamic size, which is cache friendly.
 * In case of being full, it allocates bigger chunk of memory.
 * During reallocation, it reserves more memory than is needed.
@@ -50,7 +52,7 @@ v1.at(1) = 88; // Set element 1
 more: https://en.cppreference.com/w/cpp/container/vector
 
 
-# std::array
+## std::array
 
 * Fixed size array, which is cache friendly.
 * Zero-overhead in comparison to C-style array.
@@ -98,7 +100,7 @@ std::array<int, 3> numbers;
 numbers.fill(7);
 
 ```
-# std::list
+## std::list
 
 ![](https://www.studytonight.com/cpp/stl/images/push_front.png)
 
@@ -136,6 +138,25 @@ numbers.fill(7);
   * unique
   * remove / remove_if
 
-# std::forward_list
+```
+  std::list<int> l1; //l1.size()=0
+  l1.push_back(3);
+  l1.push_front(1);
+  l1.insert(++l1.begin(), 2); //l1.begin()-iterator, żeby odczytać *l1.begin(), ++l1.begin()to już następne miejsce(...)l[0]++=>l[1]
+  std::list<int> l2 {10, 11, 12, 13};
+  l1.swap(l2); //różne długości , można
+  l1.resize(2); //zmniejszenie do 2 elementów - obcięcie, jak więcej to 0
+  l3.sort(); //sort jak niesortowana, std::string też
+  l2.remove_if( [](int n) { return n==1; }); //usuń jedynki, lub n>10 usuń jak większe od 10...
+  l4.unique(); //usuwa powtarzające się...unikalna lista
 
-# std::deque
+//ODWRÓCONA 
+  for (auto ritr = l3.rbegin(); ritr != l3.rend(); ++ritr) { //operacja na iteratorach
+      std::cout << *ritr << " "; //wypisuje od ostatniego
+  }
+
+```
+
+## std::forward_list
+
+## std::deque
