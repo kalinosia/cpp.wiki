@@ -244,10 +244,153 @@ Jest fragmentacja pamięci. Jak chcemy tylko początek lub koniec to lepiej kole
 
 # Associative containers available in STL:
 
+* Key-Value pairs, where key is unique.
+* Elements stored inside are sorted by key.
+* Usually implemented astree.
+* Complexity of search/insert/remove methods is logarithmic.
+
 ## std::map
 
+* Key-Value pairs, where key is unique.
+* Elements stored inside are sorted by key.
+* Usually implemented as tree.
+* Complexity of search/insert/remove methods is logarithmic.
+
+ `map<int, char> map1; map1[1]='a';
+
+![](https://conglang.github.io/img/internal_structure_of_maps_and_multimaps.png)
 ## std::multimap
+![](http://1.bp.blogspot.com/-HamzH6vgfq4/Uuf7fGSdHWI/AAAAAAAAADQ/YGElwPrURR4/s1600/Maps+and+Multimaps.png)
+* Key-Value pairs
+* Elements stored inside are sorted by key.
+* Usually implemented astree.
+* Complexity of search/insert/remove methods is logarithmic.
+* How to access elements:
+  * at / operator[] (only std::map)
+  * Using iterators:
+    * begin / cbegin
+    * end / cend
+    * rbegin/ crbegin
+    * rend / crend
+    * lower_bound/ upper_bound
+    * equal_range
+    * find
+* std::map::iterator and std::multimap::iterator are bidirectional iterators
+* Public methods related to map's capacity:
+  * size
+  * empty
+  * max_size
+  * count
+* In case of map we can use comparison operators.
+* How to modify map:
+  * insert / emplace
+  * emplace_hint
+  * erase
+  * swap
+  * clear
+```
+std::map<std::string, int> myMap;
+myMap[“Tommy”] = 21;
+
+std::cout<< “Tommy’snumber:” << myMap[“Tommy”];
+
+
+std::multimap<std::string, int> grades;
+
+conststd::string studentName= “Tommy”;
+
+grades.insert(std::make_pair(studentName, 5));
+grades.insert(std::make_pair(studentName, 3));
+grades.insert(std::make_pair(studentName, 4));
+
+auto tommysGrades= grades.equal_range(studentName);
+
+std::cout<< “Tommy’sgrades: “;
+displayRange(tommysGrades.first, tommysGrades.second);
+```
 
 ## std::set
+![](http://2.bp.blogspot.com/-kH9TbxbPYEE/UuPpCzr3wrI/AAAAAAAAAC4/J7YJUjqDxvk/s1600/Sets+and+Multisets.png)
+
+* Contains unique values.
+* Elements stored inside are sorted.
+* Usually implemented astree.
+* The complexity of search/insert/remove is logarithmic.
+* Elements stored inside are sorted by value.
+* Usually implemented astree.
+* The complexity of search/insert/remove is logarithmic.
 
 ## std::multiset
+* How to access elements:
+  *Using iterators:
+    * begin / cbegin
+    * end / cend
+    * rbegin/ crbegin
+    * rend / crend
+    * lower_bound/ upper_bound
+    * equal_range
+    * find
+* std::set::iterator and std::multiset::iterator are bidirectional iterators
+* Public methods related to set's capacity:
+  * size
+  * empty
+  * max_size
+  * count
+* In case of set we can use comparison operators.
+* How to modify set:
+  * insert / emplace
+  * emplace_hint
+  * erase
+  * swap
+  * clear
+
+# Containers::unordered_associative
+Unordered associative containers available in STL:
+### std::unordered_map
+* Key-Value pairs, where key is unique.
+* Hash table (uses hash function to transform key into an index).
+* Collision handling is needed.
+### std::unordered_multimap
+* Key-Value pairs.
+* Hash table (uses hash function to transform key into an index).
+* Collision handling is needed.
+### std::unordered_set
+* Uniquevalues.
+* Hash table (uses hash function to transform key into an index).
+* Collision handling is needed.
+### std::unordered_multiset
+* Hash table (uses hash function to transform key into an index).
+* Collision handling is needed.
+
+# Containers::adaptors
+### std::stack
+* Adapts container and provides LIFO (Last in –first out) interface.
+* Container type has to supports methods as:
+  * push_back
+  * pop_back
+  * back
+* Methods:
+  * top / pop
+  * push / emplace
+  * swap / empty / size
+### std::queue
+* Adapts container and provides FIFO (First in –first out) interface.
+* Container type has to supports methods as:
+  * push_back
+  * pop_front
+  * back 
+  * front
+* Methods:
+  * front / back
+  * push / emplace / pop
+  * swap / empty / size
+### std::priority_queue
+* Elements are prioritized according to comparator.
+* Container type has to supports methods as:
+  * push_back
+  * pop_back
+  * back
+* Methods:
+  * top 
+  * push / emplace / pop
+  * swap / empty / size
